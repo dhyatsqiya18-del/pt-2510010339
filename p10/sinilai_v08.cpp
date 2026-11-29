@@ -1,7 +1,3 @@
-// SiNilai v0.8: semua mahasiswa disimpan dalam larik, lalu diolah lewat fungsi berparameter larik.
-// Semua fungsi v0.7 dipakai apa adanya (bacaJumlah hanya ditambah batas atas MAKS). Fungsi main,
-// prototipe, dan tukarAngka/tukarTeks sudah jadi. Enam TODO adalah fungsi baru yang menerima larik.
-// Sampai semua TODO selesai, baseline kelas memberi warning unused parameter; itu wajar.
 #include <cctype>
 #include <iomanip>
 #include <iostream>
@@ -9,13 +5,12 @@
 
 using namespace std;
 
-const int MAKS = 50;                            // daya tampung larik
+const int MAKS = 50;
 const double BOBOT_KEHADIRAN = 0.10;
 const double BOBOT_MINGGUAN = 0.45;
 const double BOBOT_UTS = 0.25;
 const double BOBOT_UAS = 0.20;
 
-// Fungsi-fungsi v0.7, dipakai apa adanya (bacaJumlah hanya ditambah batas atas MAKS)
 int bacaJumlah();
 string bacaNama();
 double bacaKomponen(string label);
@@ -26,7 +21,6 @@ void cetakBaris(string nama, double nilai_akhir, string huruf, bool lulus);
 void perbaruiPenghitung(char awal, int& a, int& b, int& c, int& d, int& e);
 void cetakSebaran(int a, int b, int c, int d, int e);
 
-// Fungsi baru v0.8: menerima larik
 double rerataKelas(const double nilai_akhir[], int jumlah);
 int hitungLulus(const double nilai_akhir[], int jumlah);
 int indeksTertinggi(const double nilai_akhir[], int mulai, int jumlah);
@@ -41,8 +35,8 @@ int main() {
     int jumlah_mahasiswa = bacaJumlah();
     cout << fixed << setprecision(2);
 
-    string nama[MAKS];                          // empat larik sejajar: kotak ke-i
-    string npm[MAKS];                           // di semua larik milik mahasiswa yang sama
+    string nama[MAKS];                          
+    string npm[MAKS];                           
     double nilai_akhir[MAKS] = {};
     string huruf[MAKS];
 
@@ -75,14 +69,11 @@ int main() {
     cout << "Lulus            : " << jumlah_lulus << "\n";
     cout << "Belum lulus      : " << jumlah_mahasiswa - jumlah_lulus << "\n";
     cout << "Rata-rata kelas  : " << rerataKelas(nilai_akhir, jumlah_mahasiswa) << "\n";
-    cout << "Tertinggi        : " << nama[0] << " (" << nilai_akhir[0] << ")\n";  // sudah terurut
+    cout << "Tertinggi        : " << nama[0] << " (" << nilai_akhir[0] << ")\n";  
     cetakSebaran(jumlah_a, jumlah_b, jumlah_c, jumlah_d, jumlah_e);
     return 0;
 }
 
-// ---------- Fungsi v0.7 ----------
-
-// Meminta jumlah mahasiswa 1 sampai MAKS sampai sah, lalu membuang sisa baris.
 int bacaJumlah() {
     int jumlah = 0;
     cout << "Jumlah mahasiswa (1 sampai " << MAKS << "): ";
@@ -235,9 +226,6 @@ void cetakSebaran(int a, int b, int c, int d, int e) {
     }
 }
 
-// ---------- Fungsi baru v0.8 ----------
-
-// TODO 1: jumlahkan nilai_akhir[0] sampai nilai_akhir[jumlah - 1], kembalikan rata-ratanya.
 double rerataKelas(const double nilai_akhir[], int jumlah) {
     double total = 0;
     for (int i = 0; i < jumlah; i++) {
@@ -246,7 +234,6 @@ double rerataKelas(const double nilai_akhir[], int jumlah) {
     return total / jumlah;
 }
 
-// TODO 2: hitung berapa kotak yang nilainya >= 60.
 int hitungLulus(const double nilai_akhir[], int jumlah) {
     int lulus = 0;
     for (int i = 0; i < jumlah; i++) {
@@ -257,12 +244,10 @@ int hitungLulus(const double nilai_akhir[], int jumlah) {
     return lulus;
 }
 
-// TODO 3: kembalikan indeks nilai tertinggi di antara kotak mulai sampai jumlah - 1
-// (pola indeksTertinggi di urutkan.cpp). Nilai sama: pilih yang lebih dulu, seperti v0.7.
 int indeksTertinggi(const double nilai_akhir[], int mulai, int jumlah) {
     int tertinggi = mulai;
     for (int i = mulai + 1; i < jumlah; i++) {
-        if (nilai_akhir[i] > nilai_akhir[tertinggi]) {  // > (bukan >=): nilai sama, yang lebih dulu menang
+        if (nilai_akhir[i] > nilai_akhir[tertinggi]) {  
             tertinggi = i;
         }
     }
@@ -281,24 +266,18 @@ void tukarTeks(string& a, string& b) {
     b = sementara;
 }
 
-// TODO 4: selection sort menurun (pola urutkanMenurun di urutkan.cpp). Ingat: ada EMPAT larik
-// sejajar yang harus ditukar bersama (nilai_akhir dengan tukarAngka; nama, npm, huruf dengan
-// tukarTeks).
 void urutkanMenurun(string nama[], string npm[], double nilai_akhir[], string huruf[], int jumlah) {
-    for (int i = 0; i < jumlah - 1; i++) {  // kotak terakhir otomatis benar
+    for (int i = 0; i < jumlah - 1; i++) {  
         int t = indeksTertinggi(nilai_akhir, i, jumlah);
         if (t != i) {
             tukarAngka(nilai_akhir[i], nilai_akhir[t]);
-            tukarTeks(nama[i], nama[t]);    // tiga larik lain ikut pindah bersama nilainya
+            tukarTeks(nama[i], nama[t]);   
             tukarTeks(npm[i], npm[t]);
             tukarTeks(huruf[i], huruf[t]);
         }
     }
 }
 
-// TODO 5: cetak judul "=== Peringkat Kelas ===" (didahului baris kosong), lalu satu baris per
-// mahasiswa: nomor urut rata kanan lebar 2, titik, NPM, nama rata kiri lebar 20, nilai rata kanan
-// lebar 7, huruf.
 void cetakPeringkat(const string nama[], const string npm[], const double nilai_akhir[], const string huruf[], int jumlah) {
     cout << "\n=== Peringkat Kelas ===\n";
     for (int i = 0; i < jumlah; i++) {
@@ -308,10 +287,8 @@ void cetakPeringkat(const string nama[], const string npm[], const double nilai_
     }
 }
 
-// TODO 6: untuk setiap kotak, panggil perbaruiPenghitung(huruf[i][0], a, b, c, d, e)
-// supaya lima penghitung milik main bertambah.
 void hitungSebaran(const string huruf[], int jumlah, int& a, int& b, int& c, int& d, int& e) {
     for (int i = 0; i < jumlah; i++) {
-        perbaruiPenghitung(huruf[i][0], a, b, c, d, e);  // huruf[i][0]: karakter pertama kotak ke-i
+        perbaruiPenghitung(huruf[i][0], a, b, c, d, e);  
     }
 }
