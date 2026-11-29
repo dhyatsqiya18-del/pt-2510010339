@@ -90,42 +90,54 @@ int bacaJumlah() {
 
 string bacaNama() {
     string nama;
-    bool sah = false;
-    do {
-        cout << "Nama      : ";
-        getline(cin, nama);
-        int panjang = nama.length();
+    cout << "Nama      : ";
+    getline(cin, nama);
+    bool valid;
+
+    do
+    {
+        valid = !nama.empty();
         bool ada_huruf = false;
-        bool ada_angka = false;
-        for (int k = 0; k < panjang; k++) {
-            if (nama[k] != ' ') {
+
+        for (unsigned char c : nama)
+        {
+            if (isalpha(c))
                 ada_huruf = true;
-            }
-            if (isdigit(nama[k])) {
-                ada_angka = true;
-            }
+
+            if (isdigit(c))
+                valid = false;
         }
-        if (!ada_huruf) {
-            cout << "Nama tidak boleh kosong.\n";
-        } else if (ada_angka) {
-            cout << "Nama tidak boleh mengandung angka.\n";
-        } else {
-            sah = true;
+
+        if (!ada_huruf)
+            valid = false;
+
+        if (!valid)
+        {
+            cout << "Nama tidak valid. Masukkan nama lagi: ";
+            getline(cin, nama);
         }
-    } while (!sah);
+
+    } while (!valid);
 
     int panjang = nama.length();
     bool awal_kata = true;
-    for (int k = 0; k < panjang; k++) {
-        if (nama[k] == ' ') {
+    for (int i = 0; i < panjang; i++)
+    {
+        if (nama[i] == ' ')
+        {
             awal_kata = true;
-        } else if (awal_kata) {
-            nama[k] = toupper(nama[k]);
+        }
+        else if (awal_kata)
+        {
+            nama[i] = toupper(nama[i]);
             awal_kata = false;
-        } else {
-            nama[k] = tolower(nama[k]);
+        }
+        else
+        {
+            nama[i] = tolower(nama[i]);
         }
     }
+
     return nama;
 }
 
