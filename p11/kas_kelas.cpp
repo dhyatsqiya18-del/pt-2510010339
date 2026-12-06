@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <limits>
 using namespace std;
 
 // Konstanta
@@ -47,7 +48,7 @@ int main() {
 
         pilihan = bacaBulat("Pilihan: ", 0, 6);
 
-        switch (pilihan) {
+         switch (pilihan) {
             case 1:
                 inputSiswa(namaSiswa, sudahBayar, uangKas, tanggalBayar, jumlahSiswa);
                 break;
@@ -72,8 +73,9 @@ int main() {
                 tampilkanLaporan(uangKas, jumlahSiswa, jumlahPengeluaran, jumlahDataPengeluaran);
                 break;
 
-            default:
+            case 0:
                 cout << "Program Kas Kelas ditutup. Terima kasih.\n";
+                break;
         }
 
     } while (pilihan != 0);
@@ -82,53 +84,178 @@ int main() {
 }
 
 // Fungsi sementara (stub): memberi tahu bahwa fungsi dipanggil.
+
 int bacaBulat(string pesan, int bawah, int atas) {
     int nilai;
-    cout << pesan;
-    cin >> nilai;
-    return nilai;
+
+    while (true) {
+        cout << pesan;
+        cin >> nilai;
+
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Harus bilangan bulat " << bawah << " sampai " << atas << ".\n";
+        }
+        else if (nilai < bawah || nilai > atas) {
+            cout << "Harus bilangan bulat " << bawah << " sampai " << atas << ".\n";
+        }
+        else {
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            return nilai;
+        }
+    }
 }
+
 
 void inputSiswa(string namaSiswa[], bool sudahBayar[], int uangKas[], string tanggalBayar[], int& jumlahSiswa) {
-    cout << "[Belum dirinci] inputSiswa\n";
+    if (jumlahSiswa >= MAKS_SISWA) {
+        cout << "Data siswa sudah penuh.\n";
+        return;
+    }
+
+    namaSiswa[jumlahSiswa] = bacaString("Masukkan nama siswa: ");
+    sudahBayar[jumlahSiswa] = false;
+    uangKas[jumlahSiswa] = 0;
+    tanggalBayar[jumlahSiswa] = "-";
+
+    jumlahSiswa++;
+
+    cout << "Data siswa berhasil ditambahkan.\n";
 }
+
+
 
 void tampilkanSiswa(const string namaSiswa[], const bool sudahBayar[], int jumlahSiswa) {
-    cout << "[Belum dirinci] tampilkanSiswa\n";
+    if (jumlahSiswa == 0) {
+        cout << "Belum ada data siswa.\n";
+        return;
+    }
+
+    cout << "\n=== DATA SISWA ===\n";
+
+    for (int i = 0; i < jumlahSiswa; i++) {
+        cout << i + 1 << ". " << namaSiswa[i];
+
+        if (sudahBayar[i]) {
+            cout << " - Sudah Bayar\n";
+        } else {
+            cout << " - Belum Bayar\n";
+        }
+    }
 }
+
+
 
 void catatPembayaran(const string namaSiswa[], int uangKas[], string tanggalBayar[], bool sudahBayar[], int jumlahSiswa) {
-    cout << "[Belum dirinci] catatPembayaran\n";
+    if (jumlahSiswa == 0) {
+        cout << "Belum ada data siswa.\n";
+        return;
+    }
+
+    cout << "\n=== DAFTAR SISWA ===\n";
+
+    for (int i = 0; i < jumlahSiswa; i++) {
+        cout << i + 1 << ". " << namaSiswa[i] << "\n";
+    }
+
+    int nomor = bacaBulat("Pilih nomor siswa: ", 1, jumlahSiswa);
+    int indeks = nomor - 1;
+
+    int pembayaran = bacaBulat("Masukkan jumlah pembayaran: ", 1, 1000000);
+    string tanggal = bacaString("Masukkan tanggal pembayaran: ");
+
+    uangKas[indeks] += pembayaran;
+    tanggalBayar[indeks] = tanggal;
+    sudahBayar[indeks] = true;
+
+    cout << "Pembayaran kas berhasil dicatat.\n";
 }
+
 
 void tampilkanBelumBayar(const string namaSiswa[], const bool sudahBayar[], int jumlahSiswa) {
-    cout << "[Belum dirinci] tampilkanBelumBayar\n";
+    if (jumlahSiswa == 0) {
+        cout << "Belum ada data siswa.\n";
+        return;
+    }
+
+    cout << "\n=== DAFTAR SISWA BELUM BAYAR ===\n";
+
+    bool adaBelumBayar = false;
+
+    for (int i = 0; i < jumlahSiswa; i++) {
+        if (!sudahBayar[i]) {
+            cout << i + 1 << ". " << namaSiswa[i] << "\n";
+            adaBelumBayar = true;
+        }
+    }
+
+    if (!adaBelumBayar) {
+        cout << "Semua siswa sudah membayar kas.\n";
+    }
 }
 
+
 void catatPengeluaran(int jumlahPengeluaran[], string tanggalPengeluaran[], string keteranganPengeluaran[], int& jumlahDataPengeluaran) {
-    cout << "[Belum dirinci] catatPengeluaran\n";
+    if (jumlahDataPengeluaran >= MAKS_TRANSAKSI) {
+        cout << "Data pengeluaran sudah penuh.\n";
+        return;
+    }
+
+    int jumlah = bacaBulat("Masukkan jumlah pengeluaran: ", 1, 100000000);
+    string tanggal = bacaString("Masukkan tanggal pengeluaran: ");
+    string keterangan = bacaString("Masukkan keterangan pengeluaran: ");
+
+    jumlahPengeluaran[jumlahDataPengeluaran] = jumlah;
+    tanggalPengeluaran[jumlahDataPengeluaran] = tanggal;
+    keteranganPengeluaran[jumlahDataPengeluaran] = keterangan;
+
+    jumlahDataPengeluaran++;
+
+    cout << "Pengeluaran berhasil dicatat.\n";
 }
 
 int hitungTotalPemasukan(const int uangKas[], int jumlahSiswa) {
-    cout << "[Belum dirinci] hitungTotalPemasukan\n";
-    return 0;
+    int total = 0;
+
+    for (int i = 0; i < jumlahSiswa; i++) {
+        total += uangKas[i];
+    }
+
+    return total;
 }
 
 int hitungTotalPengeluaran(const int jumlahPengeluaran[], int jumlahDataPengeluaran) {
-    cout << "[Belum dirinci] hitungTotalPengeluaran\n";
-    return 0;
+    int total = 0;
+
+    for (int i = 0; i < jumlahDataPengeluaran; i++) {
+        total += jumlahPengeluaran[i];
+    }
+
+    return total;
 }
 
 int hitungSaldo(int totalMasuk, int totalKeluar) {
-    cout << "[Belum dirinci] hitungSaldo\n";
-    return 0;
+    return totalMasuk - totalKeluar;
 }
 
+
 void tampilkanLaporan(const int uangKas[], int jumlahSiswa, const int jumlahPengeluaran[], int jumlahDataPengeluaran) {
-    cout << "[Belum dirinci] tampilkanLaporan\n";
+    int totalMasuk = hitungTotalPemasukan(uangKas, jumlahSiswa);
+    int totalKeluar = hitungTotalPengeluaran(jumlahPengeluaran, jumlahDataPengeluaran);
+    int saldo = hitungSaldo(totalMasuk, totalKeluar);
+
+    cout << "\n=== LAPORAN KAS KELAS ===\n";
+    cout << "Total Pemasukan    : Rp" << totalMasuk << "\n";
+    cout << "Total Pengeluaran  : Rp" << totalKeluar << "\n";
+    cout << "Saldo Akhir        : Rp" << saldo << "\n";
 }
 
 string bacaString(string pesan) {
-    return "";
-}
+    string teks;
 
+    cout << pesan;
+    getline(cin >> ws, teks);
+
+    return teks;
+}
