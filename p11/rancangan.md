@@ -113,9 +113,23 @@ main()
 
 ## 6. Rencana Pengujian
 
-| No. | Skenario Pengujian | Input | Hasil yang Diharapkan |
-|---|---|---|---|
-| 1 | Memasukkan data siswa | Andi, Budi, Siti | Seluruh data siswa tersimpan dengan status awal belum membayar. |
-| 2 | Mencatat pembayaran siswa | Andi membayar Rp10.000 pada 06-12-2026 | Pembayaran Andi tercatat, status berubah menjadi sudah membayar, dan tanggal pembayaran tersimpan. |
-| 3 | Menguji input tidak valid | Memasukkan huruf `abc` saat diminta nominal pembayaran | Program menolak input, menampilkan pesan kesalahan, lalu meminta input angka kembali. |
-| 4 | Pengujian perhitungan laporan | Beberapa siswa melakukan pembayaran hingga total pemasukan mencapai Rp100.000, kemudian bendahara mencatat pengeluaran sebesar Rp25.000 | Total pemasukan Rp100.000, total pengeluaran Rp25.000, dan saldo akhir Rp75.000 |
+
+### Hasil Pengujian Fungsi `bacaBulat()`
+
+Pengujian dilakukan untuk memastikan fungsi `bacaBulat()` dapat menerima angka yang valid, menolak input berupa huruf, dan menolak angka di luar batas yang telah ditentukan.
+
+| No. | Jenis Pengujian | Input | Hasil yang Diharapkan | Hasil Aktual | Status |
+|---|---|---|---|---|---|
+| 1 | Angka valid | `1` | Input diterima dan menjalankan menu Input Data Siswa | Input diterima dan fungsi `inputSiswa()` dipanggil | Berhasil |
+| 2 | Input huruf | `abc` | Input ditolak dan muncul pesan kesalahan | Muncul pesan kesalahan dan meminta input ulang | Berhasil |
+| 3 | Angka di luar batas | `9` | Input ditolak dan muncul pesan kesalahan | Muncul pesan kesalahan dan meminta input ulang | Berhasil |
+| 4 | Keluar program | `0` | Program berhenti | Program berhasil ditutup | Berhasil |
+
+**Hasil Kompilasi:**
+
+Jumlah warning setelah perbaikan fungsi `bacaBulat()` adalah **31 warning**, sesuai target yang ditentukan.
+
+**Kesimpulan:**
+
+Berdasarkan hasil pengujian, fungsi `bacaBulat()` telah berjalan sesuai harapan. Program dapat menerima input angka yang valid, menolak input berupa huruf maupun angka di luar batas, serta mengakhiri program ketika pengguna memilih angka `0`.
+
