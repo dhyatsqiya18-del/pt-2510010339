@@ -27,7 +27,7 @@ int main() {
 
     cout << fixed << setprecision(3);
     cout << "Nilai akhir " << nama1 << " (" << nim1 << ") : " << nilai_akhir1 << endl;
-    cout << "Nilai akhir  " << nama2 << " (" << nim2 << ") : " << nilai_akhir2 << endl;
+    cout << "Nilai akhir" << nama2 << " (" << nim2 << ") : " << nilai_akhir2 << endl;
 
     return 0;
 }
