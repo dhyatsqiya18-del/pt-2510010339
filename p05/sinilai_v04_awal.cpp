@@ -87,7 +87,7 @@ int main() {
         cout << "NPM         : " << npm << "\n";
         cout << "Nilai akhir : " << nilai_akhir << "\n";
         cout << "Huruf mutu  : " << huruf_mutu << "\n";
-        cout << "Keterangan  : " << keterangan << "\n";
+        cout << "Keterangan   : " << keterangan << "\n";
         if (lulus) {
             cout << "Status      : Lulus\n";
             jumlah_lulus++;
