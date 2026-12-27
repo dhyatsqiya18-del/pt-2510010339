@@ -31,6 +31,6 @@ int main() {
     cout << "Kehadiran : " << kehadiran;
     cout << "Mingguan  : " << mingguan;
     cout << "Uts : " << uts;
-    cout << "Uas : " << uas;
+    cout << "Uas :  " << uas;
     return 0;
 }
