@@ -35,7 +35,7 @@ int main()
         double uts = 0;
         double uas = 0;
 
-        cout << "\n--- Mahasiswa ke-" << i << " dari " << jumlah_mahasiswa << " ---\n";
+        cout << "\n--- Mahasiswa ke- " << i << " dari " << jumlah_mahasiswa << " ---\n";
         cout << "Nama      : ";
         getline(cin >> ws, nama);
         cout << "NPM       : ";
