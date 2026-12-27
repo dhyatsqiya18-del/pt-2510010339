@@ -17,7 +17,7 @@ int main() {
     const int MAKS_MOBIL = 30000;
 
     int jumlah = 0;
-    cout << "=== Parkir Kampus ===\n";
+    cout << "=== Parkir Kampus  ===\n";
     cout << "Jumlah kendaraan: ";
     cin >> jumlah;
     while (cin.fail() || jumlah < 1) {           // contoh pembacaan aman; pakai pola ini untuk durasi
