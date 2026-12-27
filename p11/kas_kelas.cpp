@@ -40,7 +40,7 @@ int main() {
         cout << "\n=== PROGRAM KAS KELAS ===\n";
         cout << "1. Input Data Siswa\n";
         cout << "2. Tampilkan Data Siswa\n";
-        cout << "3. Catat Pembayaran Kas\n";
+        cout << "3. Catat Pembayaran  Kas\n";
         cout << "4. Tampilkan Siswa Belum Bayar\n";
         cout << "5. Catat Pengeluaran Kas\n";
         cout << "6. Tampilkan Laporan Kas\n";
