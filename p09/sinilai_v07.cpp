@@ -73,7 +73,7 @@ int main() {
     cout << "Lulus            : " << jumlah_lulus << "\n";
     cout << "Belum lulus      : " << jumlah_mahasiswa - jumlah_lulus << "\n";
     cout << "Rata-rata kelas  : " << total_nilai / jumlah_mahasiswa << "\n";
-    cout << "Tertinggi        : " << nama_tertinggi << " (" << nilai_tertinggi << ")\n";
+    cout << "Tertinggi         : " << nama_tertinggi << " (" << nilai_tertinggi << ")\n";
     cetakSebaran(jumlah_a, jumlah_b, jumlah_c, jumlah_d, jumlah_e);
     return 0;
 }
