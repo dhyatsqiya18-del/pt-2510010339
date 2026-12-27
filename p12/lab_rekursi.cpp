@@ -1,7 +1,5 @@
-// Laboratorium Rekursi: kerangka mengikuti pola Pertemuan 11. main dan menu sudah lengkap; bacaBulat,
-// faktorial, dan jumlahDeret sudah jadi sebagai contoh. Empat fungsi lainnya masih stub (TODO 1 sampai 4):
-// isi masing-masing dengan base case dan recursive case. Sampai selesai, baseline memberi warning
-// unused parameter; itu ukuran kemajuan.
+// Laboratorium Rekursi (Pertemuan 12): faktorial, deret, pangkat, palindrom,
+// Menara Hanoi, dan pencarian biner.
 #include <iostream>
 #include <string>
 
@@ -84,4 +82,73 @@ int main() {
 
 int bacaBulat(string label, int bawah, int atas) {
     int n = 0;
-    cout << label
+    cout << label << ": ";
+    cin >> n;
+    while (cin.fail() || n < bawah || n > atas) {
+        cin.clear();
+        cin.ignore(1000, '\n');
+        cout << "Harus bilangan bulat " << bawah << " sampai " << atas << ". " << label << ": ";
+        cin >> n;
+    }
+    return n;
+}
+
+// Dua contoh yang sudah jadi: pola base case lalu recursive case.
+int faktorial(int n) {
+    if (n <= 1) {
+        return 1;
+    }
+    return n * faktorial(n - 1);
+}
+
+int jumlahDeret(int n) {
+    if (n == 0) {
+        return 0;
+    }
+    return n + jumlahDeret(n - 1);
+}
+
+// basis^0 = 1 (base case); basis^n = basis * basis^(n-1) (recursive case).
+int pangkat(int basis, int n) {
+    if (n == 0) {
+        return 1;
+    }
+    return basis * pangkat(basis, n - 1);
+}
+
+// Huruf ujung dibandingkan dulu, lalu bagian tengahnya diperiksa dengan cara yang sama.
+bool palindrom(string s, int kiri, int kanan) {
+    if (kiri >= kanan) {
+        return true;
+    }
+    if (s[kiri] != s[kanan]) {
+        return false;
+    }
+    return palindrom(s, kiri + 1, kanan - 1);
+}
+
+// Pindahkan n-1 cakram ke tiang bantu, pindahkan cakram n, lalu bawa n-1 cakram ke tujuan.
+void hanoi(int n, char dari, char ke, char bantu, int& langkah) {
+    if (n == 0) {
+        return;
+    }
+    hanoi(n - 1, dari, bantu, ke, langkah);
+    langkah++;
+    cout << "Langkah " << langkah << ": pindahkan cakram " << n << " dari " << dari << " ke " << ke << "\n";
+    hanoi(n - 1, bantu, ke, dari, langkah);
+}
+
+// Larik harus terurut menaik. Setiap pemanggilan membuang separuh rentang.
+int cariBiner(const int a[], int kiri, int kanan, int dicari) {
+    if (kiri > kanan) {
+        return -1;
+    }
+    int tengah = (kiri + kanan) / 2;
+    if (a[tengah] == dicari) {
+        return tengah;
+    }
+    if (dicari < a[tengah]) {
+        return cariBiner(a, kiri, tengah - 1, dicari);
+    }
+    return cariBiner(a, tengah + 1, kanan, dicari);
+}
