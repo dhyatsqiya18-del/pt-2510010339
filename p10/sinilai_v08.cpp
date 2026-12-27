@@ -67,7 +67,7 @@ int main() {
     cout << "\n=== Laporan Kelas ===\n";
     cout << "Jumlah mahasiswa : " << jumlah_mahasiswa << "\n";
     cout << "Lulus            : " << jumlah_lulus << "\n";
-    cout << "Belum lulus      : " << jumlah_mahasiswa - jumlah_lulus << "\n";
+    cout << "Belum lulus       : " << jumlah_mahasiswa - jumlah_lulus << "\n";
     cout << "Rata-rata kelas  : " << rerataKelas(nilai_akhir, jumlah_mahasiswa) << "\n";
     cout << "Tertinggi        : " << nama[0] << " (" << nilai_akhir[0] << ")\n";  
     cetakSebaran(jumlah_a, jumlah_b, jumlah_c, jumlah_d, jumlah_e);
