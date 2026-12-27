@@ -1,5 +1,6 @@
 // laundry.cpp: penerimaan dan status cucian kiloan.
 #include <cstdlib>
+#include <fstream>
 #include <iostream>
 #include <sstream>
 #include <string>
@@ -173,25 +174,53 @@ void rekap(const Nota buku[], int isi) {
     cout << "Total nilai nota Rp" << total << "\n";
 }
 
-// Tahap 3: masih stub.
+// Fitur tambahan dan berkas (Pertemuan 16)
+// Nota di belakang digeser maju untuk menutup lubang.
 void hapusNota(Nota buku[], int& isi) {
-    (void)buku;
-    (void)isi;
-    cout << "[belum dirinci] hapusNota\n";
+    int p = cariNota(buku, isi, bacaBulat("Nomor nota", 1, 999999));
+    if (p == -1 || buku[p].status != 3) {
+        cout << "Hanya nota yang sudah diambil yang bisa dihapus.\n";
+        return;
+    }
+    for (int i = p; i < isi - 1; i++) {
+        buku[i] = buku[i + 1];
+    }
+    isi--;
+    cout << "Nota dihapus.\n";
 }
 
-// Tahap 3: masih stub.
+// Format baris: nomor berat layanan status nama
 int muat(Nota buku[], string nama_berkas) {
-    (void)buku;
-    (void)nama_berkas;
-    return 0;
+    ifstream masuk(nama_berkas);
+    if (!masuk.is_open()) {
+        return 0;
+    }
+    int isi = 0;
+    string baris;
+    while (isi < MAKS && getline(masuk, baris)) {
+        istringstream pecah(baris);
+        Nota nt;
+        bool sah = static_cast<bool>(pecah >> nt.nomor >> nt.berat >> nt.layanan >> nt.status)
+                   && static_cast<bool>(getline(pecah >> ws, nt.nama));
+        if (sah && nt.berat > 0 && nt.layanan >= 1 && nt.layanan <= BANYAK_LAYANAN
+            && nt.status >= 1 && nt.status <= 3) {
+            buku[isi] = nt;
+            isi++;
+        } else {
+            cout << "Baris rusak dilewati: " << baris << "\n";
+        }
+    }
+    return isi;
 }
 
-// Tahap 3: masih stub.
 bool simpan(const Nota buku[], int isi, string nama_berkas) {
-    (void)buku;
-    (void)isi;
-    (void)nama_berkas;
-    cout << "[belum dirinci] simpan\n";
-    return false;
+    ofstream keluar(nama_berkas);
+    if (!keluar.is_open()) {
+        return false;
+    }
+    for (int i = 0; i < isi; i++) {
+        keluar << buku[i].nomor << ' ' << buku[i].berat << ' ' << buku[i].layanan << ' '
+               << buku[i].status << ' ' << buku[i].nama << '\n';
+    }
+    return true;
 }

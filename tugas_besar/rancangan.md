@@ -56,9 +56,9 @@ main
 | `ubahStatus` | Memajukan status satu langkah. | `Nota buku[], int isi` | `void` | 2 |
 | `belumDiambil` | Menampilkan nota yang belum diambil. | `const Nota buku[], int isi` | `void` | 2 |
 | `rekap` | Menampilkan total kg per layanan dan total nilai. | `const Nota buku[], int isi` | `void` | 2 |
-| `hapusNota` | Menghapus nota yang sudah diambil. | `Nota buku[], int& isi` | `void` | 3 |
-| `muat` | Memuat nota dari berkas. | `Nota buku[], string nama_berkas` | `int` | 3 |
-| `simpan` | Menyimpan nota ke berkas. | `const Nota buku[], int isi, string nama_berkas` | `bool` | 3 |
+| `hapusNota` | Menghapus nota yang sudah diambil. | `Nota buku[], int& isi` | `void` | 3 (Pertemuan 16) |
+| `muat` | Memuat nota dari berkas. | `Nota buku[], string nama_berkas` | `int` | 3 (Pertemuan 16) |
+| `simpan` | Menyimpan nota ke berkas. | `const Nota buku[], int isi, string nama_berkas` | `bool` | 3 (Pertemuan 16) |
 
 ## 5. Rencana tahap
 
