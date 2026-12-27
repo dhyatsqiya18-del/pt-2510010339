@@ -11,4 +11,4 @@
 
 ## Kesimpulan
 
-Menurut saya, kesalahan logika merupakan jenis kesalahan yang paling berbahaya, karena program dapat terlihat berjalan dengan normal tanpa menampilkan pesan error, padahal hasil yang diberikan salah. Oleh karena itu, selain memastikan program berhasil dikompilasi dan dijalankan, hasil perhitungan dan logika program juga harus diperiksa dan diuji dengan teliti.
+Menurut saya, kesalahan logika merupakan jenis kesalahan yang paling berbahaya, karena program dapat terlihat berjalan dengan normal tanpa menampilkan pesan error, padahal hasil yang diberikan salah. Oleh karena itu, selain memastikan program berhasil dikompilasi dan dijalankan, hasil perhitungan dan logika program juga harus diperiksa dan diuji dengan teliti..
