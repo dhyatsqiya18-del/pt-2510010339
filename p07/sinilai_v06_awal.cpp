@@ -19,7 +19,7 @@ int main()
     {
         cin.clear();
         cin.ignore(1000, '\n');
-        cout << "Harus bilangan bulat paling sedikit 1. Coba lagi: ";
+        cout << "Harus bilangan bulat paling sedikit 1. Coba lagi:  ";
         cin >> jumlah_mahasiswa;
     }
    
