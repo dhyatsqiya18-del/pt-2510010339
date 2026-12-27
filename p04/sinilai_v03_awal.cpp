@@ -94,7 +94,7 @@ int main()
     cout << "Nilai akhir : " << nilai_akhir << "\n";
     cout << "Huruf mutu  : " << huruf_mutu << "\n";
     cout << "Keterangan  : " << keterangan << "\n";
-    cout << "Status      : " << (lulus ? "Lulus" : "Belum lulus") << "\n";
+    cout << "Status       : " << (lulus ? "Lulus" : "Belum lulus") << "\n";
 
     return 0;
 }
